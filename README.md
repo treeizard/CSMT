@@ -10,17 +10,17 @@ DA-CSMT checks whether other recommendations or other reachable trajectories cou
 
 ## Study highlights
 
-A switch from one driving priority to another passes when the new path improves the target objective by more than the required margin. With three priorities, there are six possible switches.
+The study covers four models and 700 CARLA scenes. A run passes the joint test when all six switches between driving priorities improve the new objective by more than the required margin.
 
 <picture>
   <source media="(max-width: 720px)" srcset="docs/study-highlights-mobile.png">
-  <img src="docs/study-highlights.png" width="100%" alt="CSMT results for four models. Matching final paths hid changes in 33.1% of cases after both prompts were rephrased. Only 4.5% of runs passed all six switches. The tables below give the results for all four research questions.">
+  <img src="docs/study-highlights.png" width="100%" alt="Study results for hidden changes, priority switches, prompt selection and failure diagnosis. After both prompts were rephrased, 33.1% of matching final paths hid a change. The full results follow in text and tables.">
 </picture>
 
 <details>
 <summary>Read the results in text and tables</summary>
 
-The study covered four vision-language models, 700 CARLA scenes, 5,600 candidate paths and 16,800 recorded drives. RQ1, RQ2 and RQ4 use development scenes. RQ3 compares prompts at separate evaluation sites.
+Panels (a), (b) and (d) use development scenes. Panel (c) compares prompts at separate evaluation sites.
 
 **RQ1 · Hidden changes**
 
@@ -36,27 +36,32 @@ In 423 of the 470 cases, the recommendation stayed the same and the path for an 
 
 **RQ2 · Response to priority switches**
 
-Each row gives the starting priority and each column the new priority. The cells show recorded pass rates after rephrasing both prompts.
+Each arrow points to the new priority. Agreement measures how often CSMT predicted the recorded pass or fail outcome from the planned paths. Both prompts were rephrased.
 
-| From ↓ / To → | Clearance | Progress | Smoothness |
-| --- | ---: | ---: | ---: |
-| Clearance | — | 62.2% | 34.8% |
-| Progress | 60.1% | — | 44.6% |
-| Smoothness | 36.6% | 37.7% | — |
+| Switch | Recorded pass rate | CSMT agreement |
+| --- | ---: | ---: |
+| Progress → Clearance | 60.1% | 97.6% |
+| Smoothness → Clearance | 36.6% | 99.4% |
+| Clearance → Progress | 62.2% | 99.5% |
+| Smoothness → Progress | 37.7% | 99.3% |
+| Clearance → Smoothness | 34.8% | 98.8% |
+| Progress → Smoothness | 44.6% | 98.0% |
+| All 11,688 individual switches | 46.0% | 98.8% |
+| Joint test across 1,884 runs | 4.5% | 99.3% |
 
-We could measure switches to clearance in 1,884 runs and switches to progress or smoothness in 1,980. Only 84 of 1,884 runs (4.5%) passed all six. Using planned paths, CSMT correctly predicted 11,544 of 11,688 individual switch outcomes (98.8%).
+We could measure switches to clearance in 1,884 runs and switches to progress or smoothness in 1,980. Only 84 of 1,884 runs passed all six. CSMT correctly predicted 11,544 of 11,688 individual switch outcomes.
 
 **RQ3 · Prompt selection**
 
 We selected one of seven weight requests per model using development plans. The table counts scenes where all six switches passed with the original scene question. Each model saw the same 148 evaluation scenes.
 
-| Model | Plain request | Selected request |
-| --- | ---: | ---: |
-| Qwen-Drive | 9 | 32 |
-| Qwen3.5 | 11 | 12 |
-| Gemma 3 IT | 0 | 8 |
-| Phi-4 | 7 | 10 |
-| **Total across 592 model–scene pairs** | **27** | **62** |
+| Model | Selected format | Plain | Selected |
+| --- | --- | ---: | ---: |
+| Qwen-Drive | Empty template | 9 | 32 |
+| Qwen3.5 | Decimal examples | 11 | 12 |
+| Gemma 3 IT | Doubled examples | 0 | 8 |
+| Phi-4 | Integer examples | 7 | 10 |
+| **Total (592 pairs)** | | **27** | **62** |
 
 The pass rate rose by 5.9 percentage points (paired 95% confidence interval of 3.2 to 8.4 points). Qwen-Drive accounted for 23 of the 35 additional passes.
 
@@ -64,7 +69,7 @@ The pass rate rose by 5.9 percentage points (paired 95% confidence interval of 3
 
 Of the 1,884 runs with six measurable switches, 1,800 failed at least one. In 197 scenes, none of the 512 possible path combinations passed all six switches on the recorded drives. These scenes accounted for 788 of 1,800 failures (43.8%).
 
-With the recommendation fixed, a pass required a different final path in 651 cases. In another 361, changing only the paths for alternative priorities could produce a pass. DA-CSMT identified the exact set of priorities requiring a new path in 898 of these 1,012 avoidable failures (88.7%).
+With the recommendation fixed, a pass required a different final path in 651 cases (36.2%). In another 361 (20.1%), changing only the paths for alternative priorities could produce a pass. DA-CSMT identified the exact set of priorities requiring a new path in 898 of these 1,012 avoidable failures (88.7%).
 
 </details>
 
