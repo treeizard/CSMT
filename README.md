@@ -1,4 +1,8 @@
-# Cross-stage metamorphic testing for VLM-guided driving
+[![CSMT — Cross-stage metamorphic testing for VLM-guided driving](docs/banner.svg)][drive]
+
+**[Download the driving data on Google Drive][drive]** · [CPU demo](#try-it-on-cpu) · [Dataset](#driving-data) · [Input guide](docs/inputs.md)
+
+[drive]: https://drive.google.com/drive/folders/1qvhTXgVrpw8-Z3KB-bzK4E_-eJjInRXX
 
 CSMT tests how a vision-language model's driving recommendation affects trajectory selection. The model identifies a visual cue and recommends clearance (C), progress (P) or smoothness (S). Given that cue, it assigns seven cost weights for each priority. A deterministic scorer chooses among eight fixed trajectories.
 
@@ -18,13 +22,32 @@ python -m pytest -q
 
 In the synthetic example, both runs recommend clearance and select P1. After rephrasing, progress and smoothness both select P3. The final trajectory stays the same, yet two of the six priority switches lose their expected gain.
 
-## Replay a study
+## Driving data
 
-The [input guide](docs/inputs.md) describes the driving measurements, archived decisions and evaluation roster. The repository contains code and synthetic tests. Driving data, model responses and checkpoints are external inputs.
+The [Google Drive folder][drive] contains 700 CARLA scenes, 5,600 candidate trajectories and 16,800 recorded drives. Each scene has a camera panorama and eight candidate trajectories.
+
+| Download | Contents |
+| --- | --- |
+| `development.zip` | 500 scenes at 344 sites for prompt selection |
+| `evaluation.zip` | 200 scenes at 75 separate sites for evaluation |
+| `trajectory-analysis.zip` | Plan estimates and three recorded drives per trajectory for both splits |
+
+Download either input ZIP to [collect model responses](#collect-model-responses). For both splits, save the two input ZIPs in the repository root and extract them with Python.
 
 ```bash
-python -m csmt analyze data --references data/pairwise.csv \
-  --evaluation data/evaluation.csv --out reports/results.json
+python -m zipfile -e development.zip data
+python -m zipfile -e evaluation.zip data
+```
+
+The folder also includes `scenes.csv`, `README.txt` and `SHA256SUMS.txt`. Use the commands here for the current CLI. The archive's README describes an earlier version.
+
+## Replay a study
+
+The Drive download supplies the driving data. To replay archived decisions, prepare the [analysis tables](docs/inputs.md) in `tables/`. The model responses, pairwise references and evaluation roster are separate inputs and are not included in the download.
+
+```bash
+python -m csmt analyze tables --references tables/pairwise.csv \
+  --evaluation tables/evaluation.csv --out reports/results.json
 ```
 
 The replay checks reachability, validates the links between stages and recomputes the winning trajectory from each weight vector. It writes a new JSON report. The default comparison requires all four models. Use `--models qwen35` to analyse one model.
@@ -61,17 +84,17 @@ Set `MODEL` for each model in turn. Both splits use the same run directory and g
 ```bash
 MODEL=qwen35
 python -m csmt.fetch "$MODEL"
-python -m csmt check inputs/development --model "$MODEL" --stop 1
-python -m csmt collect inputs/development --model "$MODEL" --runs runs --references
-python -m csmt collect inputs/evaluation --model "$MODEL" --runs runs
+python -m csmt check data/development/inputs --model "$MODEL" --stop 1
+python -m csmt collect data/development/inputs --model "$MODEL" --runs runs --references
+python -m csmt collect data/evaluation/inputs --model "$MODEL" --runs runs
 ```
 
 The joint task crosses two scene questions with seven weight requests and three priorities. The `--references` flag collects the two separate tasks used by MeTMaP. Collection reuses identical requests within a model, task and scene. Repeating a command resumes interrupted work and preserves the first response, including invalid replies. Keep the local response cache private.
 
-After collection, switch back to the CPU environment and replay the cached answers against the driving tables.
+After collection, switch back to the CPU environment and replay the cached answers against the [driving tables and evaluation roster](docs/inputs.md#fresh-responses).
 
 ```bash
-python -m csmt analyze data --runs runs --evaluation data/evaluation.csv \
+python -m csmt analyze tables --runs runs --evaluation tables/evaluation.csv \
   --out reports/collected.json
 ```
 

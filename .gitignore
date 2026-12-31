@@ -1,4 +1,4 @@
-# Track only source, tests and installation instructions.
+# Track only source, tests and documentation.
 /*
 !/.gitignore
 !/LICENSE
@@ -12,6 +12,7 @@
 !/docs/
 /docs/*
 !/docs/*.md
+!/docs/banner.svg
 !/environments/
 /environments/*
 !/environments/*.txt

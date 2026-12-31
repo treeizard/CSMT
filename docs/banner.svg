@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="356" viewBox="0 0 1280 356" role="img" aria-labelledby="title desc">
+  <title id="title">CSMT — Cross-stage metamorphic testing for VLM-guided driving</title>
+  <desc id="desc">A car approaches a bend. Three candidate trajectories fan out across the road.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".45"><stop stop-color="#061428"/><stop offset="1" stop-color="#123953"/></linearGradient>
+    <linearGradient id="lane" x2=".3" y2="1"><stop stop-color="#23506a"/><stop offset="1" stop-color="#0b1d32"/></linearGradient>
+    <linearGradient id="fade"><stop stop-color="#061428"/><stop offset=".49" stop-color="#091c32"/><stop offset=".68" stop-color="#091c32" stop-opacity="0"/></linearGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path fill="#69c0cc" opacity=".42" d="M0 0h2v2H0z"/></pattern>
+    <g id="vehicle">
+      <rect x="-18" y="-35" width="36" height="70" rx="11" fill="#091727" stroke="#70f3dc" stroke-width="2"/>
+      <rect x="-15" y="-32" width="30" height="64" rx="9" fill="#dcfbff"/>
+      <path fill="#245063" d="M-13-13Q0-21 13-13L10-3H-10zM-10 13H10L13 22Q0 26-13 22z"/>
+      <path stroke="#FF9875" stroke-width="4" d="M-13 29h8M5 29h8"/>
+    </g>
+  </defs>
+  <rect width="1280" height="356" fill="url(#bg)"/>
+  <rect width="1280" height="356" fill="url(#grid)"/>
+  <g fill="none" stroke="#66b1c4" opacity=".18">
+    <path d="M585 354L872 0M733 356L937 0M1200 390L1269 0M500 255H1280M500 115H1280M500 56H1280M500 181H1280"/>
+    <circle cx="974" cy="288" r="247"/><circle cx="974" cy="288" r="210"/><circle cx="974" cy="288" r="165"/>
+  </g>
+  <path d="M733 380C761 96 1081 145 1096-16H1214C1229 110 1115 189 1223 380Z" fill="url(#lane)" stroke="#4a7d91" stroke-width="3"/>
+  <path d="M751 380C773 105 1084 146 1100-16M1209-16C1221 118 1100 186 1200 380" fill="none" stroke="#81b5bd" stroke-width="2"/>
+  <path d="M891 381C899 121 1122 149 1134-15M1055 381C1035 147 1170 107 1174-15" fill="none" stroke="#9fbac6" stroke-width="3" stroke-dasharray="23 21" opacity=".68"/>
+  <path d="M975 277C998 168 1106 145 1140 48L1070 84M1140 48L1169 125" opacity=".09" fill="#5cf3d9"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M974 276Q943 190 1001 149T1081 83" stroke="#ffc389" stroke-width="4" stroke-dasharray="7 8"/>
+    <path d="M975 276C1001 220 1157 215 1151 136" stroke="#8eb6ff" stroke-width="4" stroke-dasharray="7 8"/>
+    <path d="M974 280C980 166 1107 161 1146 49" stroke="#32f2cb" stroke-width="24" opacity=".11"/>
+    <path d="M974 280C980 166 1107 161 1146 49" stroke="#54f8d5" stroke-width="6"/>
+    <circle cx="1146" cy="49" r="14" stroke="#54f8d5" opacity=".55" stroke-width="2"/>
+    <circle cx="1146" cy="49" r="6" fill="#54f8d5"/><circle cx="1081" cy="83" r="6" fill="#ffc389"/><circle cx="1151" cy="136" r="6" fill="#8eb6ff"/>
+    <path d="M914 276a60 60 0 0 1 120 0M897 276a77 77 0 0 1 154 0" stroke="#54f8d5" opacity=".32" stroke-width="2"/>
+  </g>
+  <use href="#vehicle" x="974" y="283"/>
+  <rect width="1280" height="356" fill="url(#fade)"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif">
+    <text x="58" y="63" font-size="18" font-weight="bold" letter-spacing="4" fill="#6beed6">VLM-GUIDED DRIVING</text>
+    <text x="50" y="172" font-size="112" letter-spacing="-5" font-weight="bold" fill="#f5faff">CSMT</text>
+    <text x="56" y="224" font-size="34" font-weight="bold" letter-spacing="-1" fill="#e4eef9">Cross-stage metamorphic testing</text>
+    <g fill="#c3d4e7" font-size="21">
+      <text x="58" y="300">Scene cue</text><text x="263" y="300">Cost weights</text><text x="491" y="300">Trajectory</text>
+    </g>
+    <path stroke="#54f8d5" stroke-width="2.5" fill="none" d="M191 293h43m-9-8 9 8-9 8m193-8h43m-9-8 9 8-9 8"/>
+  </g>
+</svg>
