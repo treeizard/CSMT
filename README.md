@@ -8,6 +8,66 @@ CSMT tests how a vision-language model's driving recommendation affects trajecto
 
 DA-CSMT checks whether other recommendations or other reachable trajectories could have changed a test outcome.
 
+## Study highlights
+
+A switch from one driving priority to another passes when the new path improves the target objective by more than the required margin. With three priorities, there are six possible switches.
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/study-highlights-mobile.png">
+  <img src="docs/study-highlights.png" width="100%" alt="CSMT results for four models. Matching final paths hid changes in 33.1% of cases after both prompts were rephrased. Only 4.5% of runs passed all six switches. The tables below give the results for all four research questions.">
+</picture>
+
+<details>
+<summary>Read the results in text and tables</summary>
+
+The study covered four vision-language models, 700 CARLA scenes, 5,600 candidate paths and 16,800 recorded drives. RQ1, RQ2 and RQ4 use development scenes. RQ3 compares prompts at separate evaluation sites.
+
+**RQ1 · Hidden changes**
+
+A hidden change occurs when the final path stays the same but the recommended priority or the path chosen for a fixed priority changes.
+
+| Prompt rephrased | Same final path | Hidden changes | Share |
+| --- | ---: | ---: | ---: |
+| Scene question only | 1,767 | 165 | 9.3% |
+| Weight request only | 1,519 | 482 | 31.7% |
+| Both prompts | 1,420 | 470 | 33.1% |
+
+In 423 of the 470 cases, the recommendation stayed the same and the path for an alternative priority changed. CSMT also found hidden changes in 126 of the 285 pairs (44.2%) that METAL, trajectory consistency and MeTMaP all left unflagged.
+
+**RQ2 · Response to priority switches**
+
+Each row gives the starting priority and each column the new priority. The cells show recorded pass rates after rephrasing both prompts.
+
+| From ↓ / To → | Clearance | Progress | Smoothness |
+| --- | ---: | ---: | ---: |
+| Clearance | — | 62.2% | 34.8% |
+| Progress | 60.1% | — | 44.6% |
+| Smoothness | 36.6% | 37.7% | — |
+
+We could measure switches to clearance in 1,884 runs and switches to progress or smoothness in 1,980. Only 84 of 1,884 runs (4.5%) passed all six. Using planned paths, CSMT correctly predicted 11,544 of 11,688 individual switch outcomes (98.8%).
+
+**RQ3 · Prompt selection**
+
+We selected one of seven weight requests per model using development plans. The table counts scenes where all six switches passed with the original scene question. Each model saw the same 148 evaluation scenes.
+
+| Model | Plain request | Selected request |
+| --- | ---: | ---: |
+| Qwen-Drive | 9 | 32 |
+| Qwen3.5 | 11 | 12 |
+| Gemma 3 IT | 0 | 8 |
+| Phi-4 | 7 | 10 |
+| **Total across 592 model–scene pairs** | **27** | **62** |
+
+The pass rate rose by 5.9 percentage points (paired 95% confidence interval of 3.2 to 8.4 points). Qwen-Drive accounted for 23 of the 35 additional passes.
+
+**RQ4 · Failure diagnosis**
+
+Of the 1,884 runs with six measurable switches, 1,800 failed at least one. In 197 scenes, none of the 512 possible path combinations passed all six switches on the recorded drives. These scenes accounted for 788 of 1,800 failures (43.8%).
+
+With the recommendation fixed, a pass required a different final path in 651 cases. In another 361, changing only the paths for alternative priorities could produce a pass. DA-CSMT identified the exact set of priorities requiring a new path in 898 of these 1,012 avoidable failures (88.7%).
+
+</details>
+
 ## Try it on CPU
 
 Run these commands from the repository root on Linux with Python 3.11.
@@ -21,27 +81,6 @@ python -m pytest -q
 ```
 
 In the synthetic example, both runs recommend clearance and select P1. After rephrasing, progress and smoothness both select P3. The final trajectory stays the same, yet two of the six priority switches lose their expected gain.
-
-## Study highlights
-
-<picture>
-  <source media="(max-width: 720px)" srcset="docs/study-highlights-mobile.png">
-  <img src="docs/study-highlights.png" width="100%" alt="Same path, different decisions. After rephrasing both prompts, 470 of 1,420 cases with the same final path had an intermediate change. A text version follows.">
-</picture>
-
-<details>
-<summary>Read the graphic in text</summary>
-
-We tested four vision-language models on 700 CARLA scenes, with eight candidate paths per scene and three recorded drives per path.
-
-In scene 350, Phi-4 recommended clearance and the planner selected P4 both times. Rephrasing only the scene question changed the path for progress from P7 to P6. Smoothness already used P6.
-
-- **RQ1 · Hidden changes** — When we rephrased both prompts, 470 of 1,420 cases with the same final path (33.1%) had an intermediate change. We found 423 cases where only the paths chosen for fixed priorities changed, 34 where only the recommendation changed and 13 where both changed.
-- **RQ2 · Priority switches** — A recorded switch passes when the gain on the new objective exceeds both the test margin and the variation across repeated drives. CSMT used plans to predict 11,544 of 11,688 switch outcomes correctly (98.8%). Of 1,884 runs with all six switches measurable, 59.0% passed both directions between clearance and progress, 31.6% between clearance and smoothness, and 28.0% between progress and smoothness. Only 84 runs (4.5%) passed all six.
-- **RQ3 · Prompt selection** — We selected one of seven weight requests per model on development scenes. With the original scene question, 62 of 592 model–scene pairs at evaluation sites passed all six switches, up from 27 with the plain request. Pass counts rose from 9 to 32 for Qwen-Drive, 11 to 12 for Qwen3.5, 0 to 8 for Gemma 3 IT and 7 to 10 for Phi-4.
-- **RQ4 · Inevitable failures** — DA-CSMT checks all 512 ways to select one path per priority. In 788 of 1,800 failures (43.8%), no combination passed all six switches on the recorded drives. With the recommendation fixed, a passing combination required a different final path in 651 cases and could keep it in 361.
-
-</details>
 
 ## Driving data
 
