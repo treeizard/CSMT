@@ -1,0 +1,17 @@
+# Track only source, tests and installation instructions.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/csmt/
+/csmt/*
+!/csmt/*.py
+!/tests/
+/tests/*
+!/tests/test_*.py
+!/docs/
+/docs/*
+!/docs/*.md
+!/environments/
+/environments/*
+!/environments/*.txt
