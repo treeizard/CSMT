@@ -13,6 +13,8 @@
 /docs/*
 !/docs/*.md
 !/docs/banner.svg
+!/docs/study-highlights.png
+!/docs/study-highlights-mobile.png
 !/environments/
 /environments/*
 !/environments/*.txt

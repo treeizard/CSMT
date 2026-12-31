@@ -1,6 +1,6 @@
 [![CSMT — Cross-stage metamorphic testing for VLM-guided driving](docs/banner.svg)][drive]
 
-**[Download the driving data on Google Drive][drive]** · [CPU demo](#try-it-on-cpu) · [Dataset](#driving-data) · [Input guide](docs/inputs.md)
+**[Download the driving data on Google Drive][drive]** · [Study highlights](#study-highlights) · [CPU demo](#try-it-on-cpu) · [Dataset](#driving-data) · [Input guide](docs/inputs.md)
 
 [drive]: https://drive.google.com/drive/folders/1qvhTXgVrpw8-Z3KB-bzK4E_-eJjInRXX
 
@@ -21,6 +21,27 @@ python -m pytest -q
 ```
 
 In the synthetic example, both runs recommend clearance and select P1. After rephrasing, progress and smoothness both select P3. The final trajectory stays the same, yet two of the six priority switches lose their expected gain.
+
+## Study highlights
+
+<picture>
+  <source media="(max-width: 720px)" srcset="docs/study-highlights-mobile.png">
+  <img src="docs/study-highlights.png" width="100%" alt="Same path, different decisions. After rephrasing both prompts, 470 of 1,420 cases with the same final path had an intermediate change. A text version follows.">
+</picture>
+
+<details>
+<summary>Read the graphic in text</summary>
+
+We tested four vision-language models on 700 CARLA scenes, with eight candidate paths per scene and three recorded drives per path.
+
+In scene 350, Phi-4 recommended clearance and the planner selected P4 both times. Rephrasing only the scene question changed the path for progress from P7 to P6. Smoothness already used P6.
+
+- **RQ1 · Hidden changes** — When we rephrased both prompts, 470 of 1,420 cases with the same final path (33.1%) had an intermediate change. We found 423 cases where only the paths chosen for fixed priorities changed, 34 where only the recommendation changed and 13 where both changed.
+- **RQ2 · Priority switches** — A recorded switch passes when the gain on the new objective exceeds both the test margin and the variation across repeated drives. CSMT used plans to predict 11,544 of 11,688 switch outcomes correctly (98.8%). Of 1,884 runs with all six switches measurable, 59.0% passed both directions between clearance and progress, 31.6% between clearance and smoothness, and 28.0% between progress and smoothness. Only 84 runs (4.5%) passed all six.
+- **RQ3 · Prompt selection** — We selected one of seven weight requests per model on development scenes. With the original scene question, 62 of 592 model–scene pairs at evaluation sites passed all six switches, up from 27 with the plain request. Pass counts rose from 9 to 32 for Qwen-Drive, 11 to 12 for Qwen3.5, 0 to 8 for Gemma 3 IT and 7 to 10 for Phi-4.
+- **RQ4 · Inevitable failures** — DA-CSMT checks all 512 ways to select one path per priority. In 788 of 1,800 failures (43.8%), no combination passed all six switches on the recorded drives. With the recommendation fixed, a passing combination required a different final path in 651 cases and could keep it in 361.
+
+</details>
 
 ## Driving data
 
